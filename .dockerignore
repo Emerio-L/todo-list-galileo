@@ -1,0 +1,10 @@
+.git
+target
+.env*
+*.log
+jmeter
+postman
+scripts
+*.md
+*.txt
+__pycache__

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TodoList v2.0</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<header><a class="brand" href="/" aria-label="Inicio">✓ <span>TodoList <small>v2.0</small></span></a><span class="student">APLICACIÓN DE TAREAS</span></header>
+<main>
+<section class="intro"><p class="eyebrow">UN PASO A LA VEZ</p><h1>Organiza tu día.<br><span>Avanza con claridad.</span></h1><p>Crea, organiza y completa tus tareas en un solo lugar.</p></section>
+<div class="workspace">
+<section class="panel editor" aria-labelledby="form-heading"><p class="eyebrow">TU PRÓXIMO PASO</p><h2 id="form-heading">Nueva tarea</h2>
+<form id="task-form"><label for="title">Título <span aria-hidden="true">*</span></label><input id="title" name="title" required maxlength="120" placeholder="¿Qué necesitas hacer?">
+<label for="description">Descripción <span aria-hidden="true">*</span></label><textarea id="description" name="description" rows="4" required maxlength="500" placeholder="Añade los detalles que te ayuden a empezar"></textarea>
+<label for="type">Tipo <span aria-hidden="true">*</span></label><select id="type" name="type" required><option value="" disabled selected>Selecciona un tipo</option><option value="WORK">Trabajo</option><option value="HOME">Casa</option><option value="BUSINESS">Negocios</option></select>
+<label for="status">Estado</label><select id="status" name="status"><option value="PENDING">PENDIENTE</option><option value="IN_PROGRESS">EN PROGRESO</option><option value="COMPLETED">COMPLETADA</option></select>
+<label for="dueDate">Fecha límite <span class="optional">(opcional)</span></label><input id="dueDate" name="dueDate" type="date">
+<button id="save" class="primary" type="submit">Crear tarea <span aria-hidden="true">＋</span></button><button id="cancel" type="button" hidden>Cancelar edición</button></form><p class="hint">Los campos con * son obligatorios.</p></section>
+<section class="tasks" aria-labelledby="tasks-heading"><div class="list-heading"><div><p class="eyebrow">ESPACIO DE TRABAJO</p><h2 id="tasks-heading">Mis tareas <span id="count">0</span></h2></div><button id="refresh" type="button">Actualizar ↻</button></div><div class="summary" aria-label="Resumen de tareas"><article class="summary-card"><span>Total</span><strong id="count-total">0</strong></article><article class="summary-card"><span>Pendientes</span><strong id="count-pending">0</strong></article><article class="summary-card"><span>En progreso</span><strong id="count-progress">0</strong></article><article class="summary-card"><span>Completadas</span><strong id="count-completed">0</strong></article></div><div class="filters"><label for="search">Buscar</label><input id="search" type="search" placeholder="Título o descripción"><label for="filter-status">Filtrar estado</label><select id="filter-status"><option value="ALL">Todos</option><option value="PENDING">Pendiente</option><option value="IN_PROGRESS">En progreso</option><option value="COMPLETED">Completada</option></select></div>
+<div id="message" role="status" aria-live="polite"></div><div id="task-list" aria-busy="true"><p>Cargando tareas…</p></div></section>
+</div>
+</main><footer><span>TodoList v2.0 · Implementación de software</span><a href="/swagger-ui.html">Explorar API ↗</a></footer>
+<dialog id="details-dialog"><p class="eyebrow">DETALLE DE TAREA</p><h2 id="details-title"></h2><dl class="details"><div><dt>Descripción</dt><dd id="details-description"></dd></div><div><dt>Tipo</dt><dd id="details-type"></dd></div><div><dt>Estado</dt><dd id="details-status"></dd></div><div><dt>Fecha límite</dt><dd id="details-due-date"></dd></div></dl><div class="actions"><button id="close-details" type="button">Cerrar</button></div></dialog>
+<dialog id="delete-dialog"><h2>¿Eliminar esta tarea?</h2><p id="delete-title"></p><p>Esta acción no se puede deshacer.</p><div class="actions"><button id="keep" type="button">Conservar tarea</button><button id="confirm-delete" class="danger" type="button">Eliminar</button></div></dialog>
+</body></html>

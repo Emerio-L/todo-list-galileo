@@ -1,0 +1,267 @@
+{
+  "info": {
+    "_postman_id": "94a91c3f-41c9-4f37-95b6-4fa2e1af2d62",
+    "name": "Todo List App API",
+    "description": "Coleccion para probar la API REST Todo List App con Spring Boot, H2 y Swagger.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "actuator",
+            "health"
+          ]
+        },
+        "description": "Verifica que la aplicacion este levantada."
+      }
+    },
+    {
+      "name": "OpenAPI JSON",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v3/api-docs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v3",
+            "api-docs"
+          ]
+        },
+        "description": "Obtiene la especificacion OpenAPI generada por Swagger."
+      }
+    },
+    {
+      "name": "Crear tarea",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Respuesta 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const json = pm.response.json();",
+              "if (json.id) {",
+              "    pm.collectionVariables.set(\"todoId\", json.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Preparar entrega\",\n  \"description\": \"Completar API REST\",\n  \"status\": \"PENDING\",\n  \"type\": \"WORK\",\n  \"dueDate\": \"2026-09-01\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos"
+          ]
+        },
+        "description": "Crea una tarea y guarda automaticamente el id en la variable todoId."
+      }
+    },
+    {
+      "name": "Listar tareas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos"
+          ]
+        },
+        "description": "Lista todas las tareas."
+      }
+    },
+    {
+      "name": "Listar tareas por estado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos?status=PENDING",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "PENDING"
+            }
+          ]
+        },
+        "description": "Lista tareas filtrando por estado."
+      }
+    },
+    {
+      "name": "Obtener tarea por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos/{{todoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos",
+            "{{todoId}}"
+          ]
+        },
+        "description": "Obtiene la tarea guardada en la variable todoId."
+      }
+    },
+    {
+      "name": "Actualizar tarea completa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Preparar entrega actualizada\",\n  \"description\": \"Actualizar toda la informacion\",\n  \"status\": \"IN_PROGRESS\",\n  \"type\": \"BUSINESS\",\n  \"dueDate\": \"2026-09-05\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos/{{todoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos",
+            "{{todoId}}"
+          ]
+        },
+        "description": "Actualiza todos los campos de una tarea."
+      }
+    },
+    {
+      "name": "Actualizar tarea parcial",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Solo se actualiza la descripcion\",\n  \"status\": \"IN_PROGRESS\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos/{{todoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos",
+            "{{todoId}}"
+          ]
+        },
+        "description": "Actualiza solo los campos enviados."
+      }
+    },
+    {
+      "name": "Marcar tarea como completada",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos/{{todoId}}/complete",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos",
+            "{{todoId}}",
+            "complete"
+          ]
+        },
+        "description": "Cambia el estado de la tarea a COMPLETED."
+      }
+    },
+    {
+      "name": "Eliminar tarea",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/todos/{{todoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "todos",
+            "{{todoId}}"
+          ]
+        },
+        "description": "Elimina la tarea guardada en la variable todoId."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9090",
+      "type": "string"
+    },
+    {
+      "key": "todoId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
